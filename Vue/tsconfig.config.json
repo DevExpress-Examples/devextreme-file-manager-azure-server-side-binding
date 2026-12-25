@@ -4,6 +4,7 @@
   "compilerOptions": {
     "composite": true,
     "verbatimModuleSyntax": true,
+    "lib": ["ES2023"],
     "types": ["node"]
   }
 }
