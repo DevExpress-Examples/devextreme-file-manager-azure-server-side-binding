@@ -42,6 +42,8 @@ export class AppComponent {
       })
       .catch((error) => {
         console.error('Error occurred:', error);
+        this.wrapperClassName.set('show-message');
+        this.loadPanelVisible.set(false);
         /* eslint-enable no-console */
       });
   }
