@@ -1,29 +1,31 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import ObjectFileSystemProvider from 'devextreme/file_management/object_provider';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule,
-      ],
-      declarations: [
-        AppComponent,
-      ],
+      imports: [AppComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render title', () => {
+  it('should render the DevExtreme widget', async () => {
     const fixture = TestBed.createComponent(AppComponent);
+    Object.assign(fixture.componentInstance, {
+      fileSystemProvider: new ObjectFileSystemProvider({ data: [{ name: 'Documents', isDirectory: true }] }),
+    });
+    const element = fixture.nativeElement as HTMLElement;
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('angular-test app is running!');
+    await vi.waitFor(() => {
+      expect(element.querySelector('#file-manager .dx-data-row')?.textContent).toContain('Documents');
+    });
   });
 });
