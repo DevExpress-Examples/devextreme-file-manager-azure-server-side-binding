@@ -12,6 +12,10 @@ $(() => {
       $('#wrapper').addClass(className);
       loadPanel.hide();
     },
+    error() {
+      $('#wrapper').addClass('show-message');
+      loadPanel.hide();
+    },
   });
 
   const provider = new DevExpress.fileManagement.RemoteFileSystemProvider({
