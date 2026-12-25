@@ -3,7 +3,7 @@ import FileManager, { Permissions } from 'devextreme-react/file-manager';
 import RemoteFileSystemProvider from 'devextreme/file_management/remote_provider';
 import { LoadPanel } from 'devextreme-react/load-panel';
 import './App.css';
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import type { PositionConfig } from 'devextreme/animation/position';
 
 const baseUrl = 'https://localhost:7049/api/';
