@@ -34,6 +34,8 @@ onMounted(() => {
     .catch((error) => {
 
       console.error('Error fetching Azure status:', error);
+      wrapperClassName.value = 'show-message';
+      loadPanelVisible.value = false;
 
     });
 });
