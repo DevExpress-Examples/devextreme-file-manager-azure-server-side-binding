@@ -32,6 +32,8 @@ function App(): JSX.Element {
       })
       .catch((error) => {
         console.error('Error fetching Azure status:', error);
+        setWrapperClassName('show-message');
+        setLoadPanelVisible(false);
         /* eslint-enable no-console */
       });
   }, []);
