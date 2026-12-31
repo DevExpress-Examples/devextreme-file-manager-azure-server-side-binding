@@ -57,7 +57,7 @@ function App(): JSX.Element {
           download={true}>
         </Permissions>
       </FileManager>
-      <div id="message-box">To run the demo, specify your Azure storage account name, access key and container name in the <strong>appsettings.json</strong> file.</div>
+      <div id="message-box">To run the demo, specify your Azure storage account name, access key and container name in the <strong>appsettings.json</strong> file and make sure the backend is running.</div>
     </div>
   );
 }
